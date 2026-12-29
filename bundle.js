@@ -631,11 +631,16 @@ Missing required configuration values like base_url
           position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: grid; place-items: center; z-index: 9999;
         }
         .cp-modal {
-          width: min(480px, 92vw); background: #fff; border-radius: 14px; padding: 18px 20px;
+          width: min(480px, 92vw); max-width: 94vw; box-sizing: border-box;
+          background: #fff; border-radius: 14px; padding: 18px 20px;
           box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28); display: flex; flex-direction: column; gap: 12px;
         }
         .cp-modal h3 { margin: 0; font-size: 16px; }
-        .cp-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #334155; }
+        .cp-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #334155; min-width: 0; }
+        .cp-field input, .cp-field select, .cp-field textarea {
+          width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+        }
+        .cp-field select { overflow: hidden; text-overflow: ellipsis; }
         .cp-field input { height: 36px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0 10px; font-size: 13px; }
         .cp-pre {
           max-height: 150px; overflow: auto; font-size: 11px; font-family: ui-monospace, monospace;
@@ -1660,7 +1665,7 @@ description: Rules for the Gemini agent...
                            </div>`:'<div style="font-size:12px;color:#64748b;">No screenshots captured yet.</div>'}
                   </div>
 
-                  <div style="display:grid;grid-template-columns:1fr 120px 1fr;gap:8px;">
+                  <div style="display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);gap:8px;">
                     <div class="cp-field">
                       <label>GitHub Repository (owner/repo)</label>
                       <input id="cp-gh-repo" value="${u(e.repo)}" placeholder="e.g. my-org/looker-data-apps" />
@@ -1808,7 +1813,7 @@ description: Rules for the Gemini agent...
               <input id="cp-uat-title" value="${u(e.title)}" placeholder="e.g. Q4 Revenue Briefing" />
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;">
               <div class="cp-field">
                 <label>Target LookML Model</label>
                 <select id="cp-uat-model" style="height:36px;border:1px solid #cbd5e1;border-radius:8px;padding:0 8px;background:#fff;font-size:12.5px;">
@@ -1866,7 +1871,7 @@ description: Rules for the Gemini agent...
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;">
               <div class="cp-field">
                 <label>Starting LookML Model (optional)</label>
                 <select id="cp-new-app-model" style="height:34px;border:1px solid #cbd5e1;border-radius:8px;padding:0 8px;background:#fff;font-size:12.5px;">
