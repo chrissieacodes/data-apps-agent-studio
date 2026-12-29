@@ -30,7 +30,8 @@ application: data_app_copilot {
     new_window_external_urls: [
       "https://*.looker.com/*",
       "https://looker.cloud-bi-opm.com/*",
-      "https://github.com/*"
+      "https://github.com/*",
+      "https://*.run.app/*"
     ]
     use_form_submit: yes
     use_embeds: yes
