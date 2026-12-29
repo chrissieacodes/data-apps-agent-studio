@@ -49,23 +49,33 @@ application: data_app_copilot {
       "dashboard"
     ]
 
+    # OAuth2 endpoints for zero-cookie IAP Google OIDC + per-user Looker OAuth 2.0 PKCE
+    oauth2_urls: [
+      "https://accounts.google.com/o/oauth2/v2/auth",
+      "https://looker.cloud-bi-opm.com/auth",
+      "https://looker.cloud-bi-opm.com/api/token"
+    ]
+
     # Cloud Run Agent Sidecar + gstatic runtime assets (called via serverProxy & preview iframe)
     external_api_urls: [
       "https://www.gstatic.com",
       "https://fonts.googleapis.com",
       "https://fonts.gstatic.com",
       "http://localhost:8775",
-      "https://*.run.app"
+      "https://*.run.app",
+      "https://looker.cloud-bi-opm.com"
     ]
 
     # Scoped Looker User Attributes (Looker auto-prefixes `looker_data_app_copilot_data_app_copilot_`):
-    #   - `copilot_shared_secret`: hidden secret injected server-side by serverProxy
-    #   - `copilot_backend_url`:   HTTPS URL of your Cloud Run service (e.g. https://...run.app)
-    #   - `copilot_save_template`: "true" / "false" permission flag for saving org templates
+    #   - `copilot_shared_secret`:         hidden secret injected server-side by serverProxy
+    #   - `copilot_backend_url`:           HTTPS URL of your Cloud Run service (e.g. https://...run.app)
+    #   - `copilot_save_template`:         "true" / "false" permission flag for saving org templates
+    #   - `copilot_google_oauth_client_id`: Google OAuth Web Client ID in IAP programmatic_clients (zero-cookie IAP!)
     scoped_user_attributes: [
       "copilot_shared_secret",
       "copilot_backend_url",
-      "copilot_save_template"
+      "copilot_save_template",
+      "copilot_google_oauth_client_id"
     ]
   }
 }
